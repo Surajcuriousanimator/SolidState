@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Solid State · Interactive 3D Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="chapter">
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<canvas id="scene"></canvas>
+
+<header class="topbar glass">
+  <a class="tb-btn tb-icon" href="../index.html" title="All topics" aria-label="Home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+  </a>
+  <a class="tb-btn tb-icon tb-nav-btn" id="prevLink" href="#" title="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+  <div class="tb-title"><span class="num"><span id="topicNum">08 / 10</span></span><b id="topicTitle">Radius Ratio Rule</b></div>
+  <a class="tb-btn tb-icon tb-nav-btn" id="nextLink" href="#" title="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></a>
+  <div class="tb-spacer"></div>
+  <button class="tb-btn tb-icon tb-extra active" id="spinBtn" title="Auto-rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg></button>
+  <button class="tb-btn tb-icon tb-extra active" id="playBtn" title="Play / pause animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+  <button class="tb-btn tb-icon tb-extra" id="resetBtn" title="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9z"/><path d="M12 7v5l3 2"/></svg></button>
+  <button class="tb-btn" id="learnBtn" title="Read the explanation (i)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg> Learn</button>
+</header>
+
+<div id="scrim"></div>
+<aside class="drawer glass" id="infoDrawer" aria-label="Explanation">
+  <div class="drawer-head">
+    <span class="dh-label">Explanation</span>
+    <button class="close" id="closeInfo" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div id="infoBody"></div>
+</aside>
+
+<section class="glass" id="dock">
+  <div class="dock-bar">
+    <span class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> Interactive Controls</span>
+    <span class="spacer"></span>
+    <button id="dockToggle" title="Show / hide controls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+  <div id="dockBody"></div>
+</section>
+
+<footer class="chapter-footer">
+  <span>Created by <b>Kesari Higher Secondary School</b>, Mylapore, Chennai 600004</span>
+  <span class="dot">·</span><span>Chemistry Teacher: <b>CH Siva Subramanyam</b></span>
+  <span class="dot">·</span><span>Student: <b>Suraj</b></span>
+</footer>
+
+<script type="importmap">
+{ "imports": { "three": "../assets/vendor/three.module.js" } }
+</script>
+<script type="module">
+  import { startChapter } from '../assets/sim.js';
+  startChapter('radius');
+</script>
+</body>
+</html>

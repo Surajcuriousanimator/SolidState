@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Solid State · Interactive 3D Chemistry Lab · Class XII (TN)</title>
+<meta name="description" content="Mesmerising, interactive 3D simulations for every topic of the Class XII Tamil Nadu Chemistry chapter 'The Solid State'." />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<!-- top nav -->
+<nav class="site-nav">
+  <div class="brandmark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 12 21 7M12 12v10M12 12 3 7" opacity=".6"/></svg></div>
+  <div>
+    <div class="sn-title">The Solid State</div>
+    <div class="sn-sub">Interactive 3D Chemistry Lab</div>
+  </div>
+  <div class="spacer"></div>
+  <a class="navlink" href="#lab">3D Lab</a>
+  <a class="navlink" href="#topics">Topics</a>
+  <a class="navlink" href="#quiz">Quiz</a>
+  <a class="navlink" href="#about">About</a>
+</nav>
+
+<!-- hero -->
+<header class="hero">
+  <span class="eyebrow">Class XII · Tamil Nadu State Board · Chemistry</span>
+  <h1>See chemistry the way<br><span class="grad-text">atoms actually arrange.</span></h1>
+  <p>Eleven mesmerising, fully interactive 3D simulations that bring the entire <b>Solid State</b> chapter to life — rotate, zoom and play with crystal lattices, unit cells, close packing, voids and defects right in your browser.</p>
+  <div class="cta">
+    <a class="btn btn-primary btn-xl" href="chapters/01-types-of-solids.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg> Enter the Simulations</a>
+    <a class="btn btn-ghost" href="#topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> Browse all topics</a>
+  </div>
+</header>
+
+<!-- 3D showcase section -->
+<section class="section showcase" id="lab">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Live · Interactive</span>
+      <h2>Spin the crystal yourself</h2>
+      <p>Drag to rotate, scroll or pinch to zoom. Switch between a few highlights below — every topic has its own full simulation.</p>
+    </div>
+    <div class="showcase-frame glass">
+      <canvas id="showcase"></canvas>
+      <div class="showcase-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 2 9 5M12 2l3 3"/><circle cx="12" cy="14" r="7"/></svg> Drag to rotate · scroll to zoom</div>
+      <div id="showcaseCaption">Cubic Unit Cell</div>
+      <div class="showcase-overlay"><div class="showcase-switch">
+        <button data-model="cubic" class="on">FCC Unit Cell</button>
+        <button data-model="close">Close Packing</button>
+        <button data-model="voids">Voids</button>
+        <button data-model="radius">Radius Ratio</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- topics grid -->
+<section class="section" id="topics">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The full chapter</span>
+      <h2>All topics, one tap away</h2>
+      <p>Each card opens a dedicated, full-screen 3D simulation page with its own controls and an in-depth "Learn" panel.</p>
+    </div>
+    <div class="grid" id="topicGrid"></div>
+  </div>
+</section>
+
+<!-- quiz -->
+<section class="section" id="quiz">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Test yourself</span>
+      <h2>Textbook exercise quiz</h2>
+      <p>Every "Choose the best answer" question from the chapter's EVALUATION section. Tap an option for instant feedback and an explanation.</p>
+    </div>
+    <div class="quiz glass" id="quizCard"></div>
+  </div>
+</section>
+
+<!-- about -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why it works</span>
+      <h2>Built for understanding, not memorising</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card glass"><div class="ac-num">11</div><h4>Interactive simulations</h4><p>Covering every concept in the Solid State chapter — from crystal systems to point defects.</p></div>
+      <div class="about-card glass"><div class="ac-num">3D</div><h4>Rotate · zoom · play</h4><p>Powered by Three.js. Manipulate real geometry instead of staring at flat textbook diagrams.</p></div>
+      <div class="about-card glass"><div class="ac-num">∞</div><h4>Learn at your pace</h4><p>Tap "Learn" on any topic for clear explanations, formulae and exam-ready facts — hidden until you want them.</p></div>
+      <div class="about-card glass"><div class="ac-num">✓</div><h4>Syllabus accurate</h4><p>Z values, packing 52.4 / 68 / 74 %, radius-ratio limits and density calculations all match the TN textbook.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="sf-crest"><svg viewBox="0 0 24 24" fill="none" stroke="#1a1030" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4 3.5 7 8 9 4.5-2 8-5 8-9V6z"/></svg></div>
+    <div class="sf-school"><b>Kesari Higher Secondary School</b><span>Mylapore, Chennai 600004</span></div>
+    <div class="sf-people">
+      <div class="sf-p"><span>Chemistry Teacher</span><b>CH Siva Subramanyam</b></div>
+      <div class="sf-p"><span>Student</span><b>Suraj</b></div>
+    </div>
+    <div class="sf-copy">Interactive 3D Chemistry Lab · The Solid State · Class XII Chemistry — Tamil Nadu State Board.</div>
+  </div>
+</footer>
+
+<script type="importmap">
+{ "imports": { "three": "./assets/vendor/three.module.js" } }
+</script>
+<script type="module">
+  import { TOPICS, startShowcase } from './assets/sim.js';
+
+  // build the topic cards from the shared topic data (always in sync)
+  const grid=document.getElementById('topicGrid');
+  TOPICS.forEach(t=>{
+    const a=document.createElement('a');
+    a.className='card glass'; a.href='chapters/'+t.file;
+    a.innerHTML=`
+      <div class="c-top">
+        <div class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg></div>
+        <span class="c-num">${String(t.num).padStart(2,'0')}</span>
+      </div>
+      <h3>${t.short}</h3>
+      <p>${t.blurb}</p>
+      <span class="c-go">Open simulation
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>`;
+    grid.appendChild(a);
+  });
+
+  startShowcase();
+
+  /* ===== Textbook exercise quiz (TN XII · Solid State · EVALUATION) ===== */
+  const AR=['Both Assertion & Reason are true and R is the correct explanation of A',
+            'Both Assertion & Reason are true but R is NOT the correct explanation of A',
+            'Assertion is true but Reason is false',
+            'Both Assertion and Reason are false'];
+  const QUIZ=[
+    {q:'Graphite and diamond are', o:['Covalent and molecular crystals','Ionic and covalent crystals','Both covalent crystals','Both molecular crystals'], a:2,
+     e:'Both graphite and diamond are giant covalent (network) solids made only of carbon atoms.'},
+    {q:'An ionic compound A<sub>x</sub>B<sub>y</sub> crystallizes in an fcc structure with B ions at the centre of each face and A ions at the corners. The correct formula is', o:['AB','AB<sub>3</sub>','A<sub>3</sub>B','A<sub>8</sub>B<sub>6</sub>'], a:1,
+     e:'A (corners) = 8 × ⅛ = 1; B (faces) = 6 × ½ = 3 → A₁B₃ = AB₃.'},
+    {q:'The ratio of close-packed atoms to tetrahedral holes in cubic packing is', o:['1 : 1','1 : 2','2 : 1','1 : 4'], a:1,
+     e:'For N close-packed atoms there are 2N tetrahedral voids, so the ratio is 1 : 2.'},
+    {q:'Solid CO<sub>2</sub> is an example of', o:['Covalent solid','Metallic solid','Molecular solid','Ionic solid'], a:2,
+     e:'Dry ice (solid CO₂) has CO₂ molecules held by weak van der Waals forces — a molecular solid.'},
+    {q:'<b>Assertion:</b> Monoclinic sulphur is an example of a monoclinic crystal system. <b>Reason:</b> For a monoclinic system, a≠b≠c and α=γ=90°, β≠90°.', o:AR, a:0,
+     e:'Both statements are true and the parameters given correctly define (explain) the monoclinic system.'},
+    {q:'In calcium fluoride (fluorite structure), the coordination numbers of Ca²⁺ and F⁻ are', o:['4 and 2','6 and 6','8 and 4','4 and 8'], a:2,
+     e:'In fluorite, each Ca²⁺ is surrounded by 8 F⁻ and each F⁻ by 4 Ca²⁺ → 8 and 4.'},
+    {q:'The number of unit cells in 8 g of an element X (atomic mass 40) that crystallizes in a bcc pattern is (N<sub>A</sub> = Avogadro number)', o:['6.023 × 10<sup>23</sup>','6.023 × 10<sup>22</sup>','60.23 × 10<sup>23</sup>','(6.023 × 10<sup>23</sup>)/(8 × 40)'], a:1,
+     e:'Atoms = (8/40)·N_A = 1.2046×10²³. BCC has Z = 2, so unit cells = 1.2046×10²³ / 2 = 6.023×10²².'},
+    {q:'In a solid, atom M occupies the ccp lattice and ⅓ of the tetrahedral voids are occupied by atom N. The formula of the solid is', o:['MN','M<sub>3</sub>N','MN<sub>3</sub>','M<sub>3</sub>N<sub>2</sub>'], a:3,
+     e:'Per M atom there are 2 tetrahedral voids; ⅓ filled = ⅔ N. M : N = 1 : ⅔ = 3 : 2 → M₃N₂.'},
+    {q:'The ionic radii of A⁺ and B⁻ are 0.98 × 10⁻¹⁰ m and 1.81 × 10⁻¹⁰ m. The coordination number of each ion in AB is', o:['8','2','6','4'], a:2,
+     e:'r₊/r₋ = 0.98/1.81 = 0.54, which lies in 0.414–0.732 → octahedral, coordination number 6.'},
+    {q:'CsCl has a bcc arrangement with unit cell edge length 400 pm. Its interatomic distance is', o:['400 pm','800 pm','√3 × 100 pm','(√3/2) × 400 pm'], a:3,
+     e:'In CsCl the ions touch along the body diagonal, so the distance = √3·a/2 = (√3/2) × 400 pm.'},
+    {q:'A solid compound XY has the NaCl structure. If the radius of the cation is 100 pm, the radius of the anion is', o:['100 / 0.414','0.732 / 100','100 × 0.414','0.414 / 100'], a:0,
+     e:'NaCl is octahedral with limiting radius ratio r₊/r₋ = 0.414, so r₋ = 100 / 0.414.'},
+    {q:'The vacant space in a bcc lattice unit cell is', o:['48 %','23 %','32 %','26 %'], a:2,
+     e:'BCC packing efficiency is 68 %, so the vacant (empty) space = 100 − 68 = 32 %.'},
+    {q:'The radius of an atom is 300 pm. If it crystallizes in a face-centred cubic lattice, the edge length of the unit cell is', o:['488.5 pm','848.5 pm','884.5 pm','484.5 pm'], a:1,
+     e:'In FCC, 4r = √2·a → a = 2√2·r = 2 × 1.414 × 300 ≈ 848.5 pm.'},
+    {q:'The fraction of total volume occupied by atoms in a simple cubic cell is', o:['π / (4√2)','π / 6','π / 4','π / (3√2)'], a:1,
+     e:'Simple cubic packing efficiency = π/6 ≈ 0.524 (52.4 %).'},
+    {q:'The yellow colour in a NaCl crystal is due to', o:['Excitation of electrons in F-centres','Reflection of light from Cl⁻ ions on the surface','Refraction of light from Na⁺ ions','All of the above'], a:0,
+     e:'Trapped electrons in anion vacancies (F-centres) absorb light and impart colour to the crystal.'},
+    {q:'If "a" is the edge length of the cubic system (sc, bcc, fcc), the ratio of the radii of spheres in these systems respectively is', o:['(½a : (√3/2)a : (√2/2)a)','(√1·a : √3·a : √2·a)','(½a : (√3/4)a : (1/2√2)a)','(½a : √3·a : (1/√2)a)'], a:2,
+     e:'sc: r = a/2; bcc: r = √3·a/4; fcc: r = a/(2√2). → (½a : √3a/4 : a/2√2).'},
+    {q:'If "a" is the side of the cube, the distance between the body-centred atom and one corner atom is', o:['(2/√3)a','(4/√3)a','(√3/4)a','(√3/2)a'], a:3,
+     e:'The body-centre to corner distance is half the body diagonal = √3·a/2.'},
+    {q:'Potassium has a bcc structure with nearest-neighbour distance 4.52 Å and atomic weight 39. Its density is approximately', o:['915 kg m⁻³','2142 kg m⁻³','452 kg m⁻³','390 kg m⁻³'], a:0,
+     e:'Nearest-neighbour distance = √3·a/2 → a ≈ 5.22 Å. d = Z·M/(a³·N_A) ≈ 911 ≈ 915 kg m⁻³.'},
+    {q:'A Schottky defect in a crystal is observed when', o:['Unequal numbers of anions and cations are missing','Equal numbers of cations and anions are missing from the lattice','An ion leaves its normal site and occupies an interstitial site','No ion is missing from its lattice'], a:1,
+     e:'A Schottky defect = equal numbers of cations and anions missing, keeping the crystal neutral.'},
+    {q:'The cation leaves its normal position and moves to an interstitial position. This defect is called', o:['Schottky defect','F-centre','Frenkel defect','Non-stoichiometric defect'], a:2,
+     e:'An ion displaced from its lattice site into an interstitial gap is a Frenkel defect.'},
+    {q:'<b>Assertion:</b> Due to a Frenkel defect, the density of the crystalline solid decreases. <b>Reason:</b> In a Frenkel defect a cation and an anion leave the crystal.', o:AR, a:3,
+     e:'Both are false: a Frenkel defect does NOT change density (no ions leave the crystal — one ion just shifts to an interstitial site).'},
+    {q:'The crystal with a metal-deficiency defect is', o:['NaCl','FeO','ZnO','KCl'], a:1,
+     e:'FeO (often Fe₀.₉₅O) shows a metal-deficiency defect, with fewer Fe²⁺ ions than expected.'},
+  ];
+
+  let qi=0, score=0, answered=false;
+  const card=document.getElementById('quizCard');
+  function renderQ(){
+    const it=QUIZ[qi]; answered=false;
+    card.innerHTML=`
+      <div class="quiz-top">
+        <span class="quiz-count">Question ${qi+1} <span>/ ${QUIZ.length}</span></span>
+        <span class="quiz-score">Score <b>${score}</b></span>
+      </div>
+      <div class="quiz-prog"><div style="width:${qi/QUIZ.length*100}%"></div></div>
+      <h3 class="quiz-q">${it.q}</h3>
+      <div class="quiz-opts">${it.o.map((o,i)=>`<button class="quiz-opt" data-i="${i}"><span class="ql">${String.fromCharCode(97+i)}</span><span>${o}</span></button>`).join('')}</div>
+      <div class="quiz-exp" id="quizExp"></div>
+      <div class="quiz-actions"><button class="bigbtn" id="quizNext" disabled>Next →</button></div>`;
+    card.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+    document.getElementById('quizNext').onclick=next;
+  }
+  function choose(i){
+    if(answered) return; answered=true;
+    const it=QUIZ[qi];
+    card.querySelectorAll('.quiz-opt').forEach(b=>{ const bi=+b.dataset.i; b.disabled=true;
+      if(bi===it.a) b.classList.add('correct');
+      if(bi===i && i!==it.a) b.classList.add('wrong'); });
+    if(i===it.a) score++;
+    const exp=document.getElementById('quizExp');
+    exp.className='quiz-exp show '+(i===it.a?'ok':'no');
+    exp.innerHTML=`<b>${i===it.a?'✓ Correct! ':'✗ Not quite. '}</b>${it.e}`;
+    card.querySelector('.quiz-score').innerHTML='Score <b>'+score+'</b>';
+    const nx=document.getElementById('quizNext'); nx.disabled=false;
+    nx.textContent = qi===QUIZ.length-1 ? 'See results →' : 'Next →';
+  }
+  function next(){ if(qi<QUIZ.length-1){ qi++; renderQ(); } else results(); }
+  function results(){
+    const pct=Math.round(score/QUIZ.length*100);
+    const msg = pct>=80?'Outstanding! 🎉':pct>=50?'Good effort — revise the tricky ones.':'Keep practising — revisit the simulations!';
+    card.innerHTML=`<div class="quiz-result">
+      <div class="quiz-ring" style="--p:${pct}"><span>${score}<small>/${QUIZ.length}</small></span></div>
+      <h3>${msg}</h3>
+      <p>You scored <b>${pct}%</b> on the textbook exercise.</p>
+      <button class="bigbtn" id="quizRestart">↻ Try again</button></div>`;
+    document.getElementById('quizRestart').onclick=()=>{ qi=0; score=0; renderQ(); };
+  }
+  renderQ();
+</script>
+</body>
+</html>
